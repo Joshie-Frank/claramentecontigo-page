@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Guía creativa para identificar tolerancia, dependencia y abstinencia - ClaramenteContigo">
+    <meta name="keywords" content="tolerancia, dependencia, abstinencia, consumo, sustancias, DSM, CIE, diagnóstico">
+    <meta name="author" content="Jael Joshie Frank Núñez">
+    
+    <title>Guía Creativa - ClaramenteContigo</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CSS Variables */
+        :root {
+            --bg-color: #faf2ed;
+            --text-primary: #222;
+            --text-secondary: #747474;
+            --card-bg: #ffffff;
+            --card-border: #ece0d9;
+            --accent-color: #b89f91;
+            --hover-color: #a08e7e;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            --border-radius: 14px;
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 1rem;
+            --spacing-md: 1.5rem;
+            --spacing-lg: 2rem;
+            --spacing-xl: 3rem;
+            --max-width: 1200px;
+        }
+
+        /* Reset & Base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: var(--spacing-md);
+        }
+
+        /* Navigation Tabs */
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-lg);
+            padding: var(--spacing-md) 0;
+        }
+
+        .nav-tab {
+            background: var(--card-bg);
+            border: 2px solid var(--card-border);
+            border-radius: var(--border-radius);
+            padding: var(--spacing-sm) var(--spacing-lg);
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .nav-tab:hover {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+            color: white;
+        }
+
+        .nav-tab.active {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+            color: white;
+        }
+
+        /* Page Sections */
+        .page-section {
+            display: none;
+        }
+
+        .page-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Typography */
+        .main-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            color: var(--text-primary);
+            text-align: center;
+            margin-bottom: var(--spacing-md);
+            line-height: 1.2;
+        }
+
+        .subtitle {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(1rem, 3vw, 1.3rem);
+            color: var(--text-secondary);
+            text-align: center;
+            margin-bottom: var(--spacing-xl);
+            font-weight: 400;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            font-weight: 700;
+            color: var(--text-primary);
+            text-align: center;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        /* Main Content Grid */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: var(--spacing-lg);
+            align-items: center;
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .tool-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--border-radius);
+            padding: var(--spacing-lg);
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+
+
+        .mockup-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: var(--spacing-sm);
+            width: 100%;
+        }
+
+        .mockup-img {
+            height: 140px;
+            width: auto;
+            max-width: 100%;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto;
+        }
+        }
+
+        .tool-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .http-icon {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            color: var(--accent-color);
+            font-size: 1.2rem;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .tool-link {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            text-decoration: underline;
+            margin-bottom: var(--spacing-sm);
+            display: block;
+        }
+
+        .tool-card:hover .tool-link {
+            color: var(--accent-color);
+        }
+
+        .tool-description {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            margin-bottom: var(--spacing-xs);
+            line-height: 1.5;
+        }
+
+        .tool-category {
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: 0.9rem;
+        }
+
+        /* Center Image */
+        .center-image {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--spacing-sm);
+            max-width: 200px;
+            margin: 0 auto;
+        }
+
+        .device-image {
+            width: 100%;
+            height: auto;
+            border-radius: var(--spacing-xs);
+        }
+
+        /* Bottom Content */
+        .bottom-content {
+            text-align: center;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .closing-statement {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: var(--spacing-lg);
+            font-style: italic;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .author {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: var(--spacing-md);
+            letter-spacing: 1px;
+        }
+
+        .project-info {
+            font-style: italic;
+            color: var(--text-secondary);
+            font-size: 1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Acknowledgments Section */
+        .acknowledgments-content {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .acknowledgments-text {
+            font-size: 1.1rem;
+            color: var(--text-primary);
+            line-height: 1.8;
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .acknowledgments-text strong {
+            color: var(--text-primary);
+        }
+
+        .logos-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: var(--spacing-xl);
+            padding: 0 var(--spacing-lg);
+        }
+
+        .logo-placeholder {
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            text-align: center;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+                gap: var(--spacing-md);
+            }
+
+            .center-image {
+                order: -1;
+                max-width: 150px;
+            }
+
+            .nav-tabs {
+                flex-direction: column;
+                align-items: center;
+                gap: var(--spacing-xs);
+            }
+
+            .nav-tab {
+                width: 100%;
+                max-width: 300px;
+                text-align: center;
+            }
+
+            .logos-container {
+                flex-direction: column;
+                gap: var(--spacing-md);
+            }
+
+            .container {
+                padding: var(--spacing-sm);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .tool-card {
+                padding: var(--spacing-md);
+            }
+
+            .tool-link {
+                font-size: 1.1rem;
+            }
+
+            .center-image {
+                max-width: 120px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Navigation Tabs -->
+        <nav class="nav-tabs">
+            <button class="nav-tab active" onclick="showSection('portada')">Portada</button>
+            <button class="nav-tab" onclick="showSection('agradecimientos')">Agradecimientos</button>
+        </nav>
+
+        <!-- Portada Section -->
+        <section id="portada" class="page-section active">
+            <h1 class="main-title">
+                GUÍA CREATIVA PARA IDENTIFICAR TOLERANCIA, DEPENDENCIA Y ABSTINENCIA
+            </h1>
+            
+            <p class="subtitle">
+                Dos herramientas. Dos lenguajes. Un solo compromiso: comprender sin juzgar
+            </p>
+
+            <div class="main-grid">
+                <!-- Left Tool Card -->
+                <a href="https://consumo.claramentecontigo.com" class="tool-card" target="_blank" rel="noopener noreferrer">
+                    <div class="http-icon">http</div>
+                    <div class="mockup-wrapper">
+                        <img src="./images/mockup_consumo.png" alt="Mockup herramienta de consumo" class="mockup-img">
+                    </div>
+                    <span class="tool-link">
+                        consumo.claramentecontigo.com
+                    </span>
+                    <p class="tool-description">
+                        Reflexiona sobre tus hábitos de consumo, sin etiquetas
+                    </p>
+                    <p class="tool-category">
+                        Una Guía para la Autoconciencia
+                    </p>
+                </a>
+
+                <!-- Center Image -->
+                <div class="center-image">
+                    <!-- Espacio para balance visual -->
+                </div>
+
+                <!-- Right Tool Card -->
+                <a href="https://criterios.claramentecontigo.com" class="tool-card" target="_blank" rel="noopener noreferrer">
+                    <div class="http-icon">http</div>
+                    <div class="mockup-wrapper">
+                        <img src="./images/mockup_criterios.png" alt="Mockup herramienta de criterios" class="mockup-img">
+                    </div>
+                    <span class="tool-link">
+                        criterios.claramentecontigo.com
+                    </span>
+                    <p class="tool-description">
+                        Evalúa narrativas clínicas con inteligencia artificial y rigor DSM/CIE
+                    </p>
+                    <p class="tool-category">
+                        Una Guía para el Profesional
+                    </p>
+                </a>
+            </div>
+
+            <div class="bottom-content">
+                <p class="closing-statement">
+                    Una propuesta clínica y empática para abordar el consumo desde lo humano y lo diagnóstico
+                </p>
+
+                <p class="author">
+                    POR: JAEL JOSHIE FRANK NÚÑEZ
+                </p>
+
+                <p class="project-info">
+                    Proyecto desarrollado en el Diplomado en Trastorno por Consumo de Sustancias – UNAM / INB · Junio 2025
+                </p>
+            </div>
+        </section>
+
+        <!-- Agradecimientos Section -->
+        <section id="agradecimientos" class="page-section">
+            <h1 class="section-title">Agradecimientos</h1>
+            
+            <div class="acknowledgments-content">
+                <div class="acknowledgments-text">
+                    <p>Este proyecto fue desarrollado en el marco del<br>
+                    <strong>Diplomado en Trastorno por Consumo de Sustancias</strong></p>
+                    
+                    <p style="margin: var(--spacing-md) 0;">
+                    — Laboratorio de Neuropsiquiatría y Neurotoxicología Traslacional<br>
+                    — Instituto de Neurobiología.<br>
+                    — Universidad Nacional Autónoma de México (UNAM).
+                    </p>
+
+                    <p style="margin: var(--spacing-lg) 0;">
+                    <strong>Agradezco especialmente a:</strong><br>
+                    Dr. César Javier Carranza Aguilar – Docente del módulo<br>
+                    MSc. Mariana Stefania Serrano Ramírez – Coordinación académica del diplomado
+                    </p>
+
+                    <p style="margin-top: var(--spacing-lg); font-weight: 600;">
+                    Junio 2025
+                    </p>
+                </div>
+
+                <div class="logos-container">
+                    <div class="logo-placeholder">
+                        <img src="./images/logo_unam.png" alt="Logo UNAM" style="max-width: 100%; max-height: 100%; object-fit: contain;" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <span style="display: none;">UNAM</span>
+                    </div>
+                    <div class="logo-placeholder">
+                        <img src="./images/logo_INB.png" alt="Logo INB" style="max-width: 100%; max-height: 100%; object-fit: contain;" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <span style="display: none;">INB</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Navigation functionality
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.page-section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Remove active class from all tabs
+            const tabs = document.querySelectorAll('.nav-tab');
+            tabs.forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Add active class to clicked tab
+            event.target.classList.add('active');
+        }
+
+        // Smooth scrolling for better UX
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add smooth scroll behavior
+            document.documentElement.style.scrollBehavior = 'smooth';
+            
+            // Handle image loading errors with graceful fallbacks
+            const images = document.querySelectorAll('img');
+            images.forEach(img => {
+                img.addEventListener('error', function() {
+                    if (this.src.includes('mockup_consumo.png')) {
+                        this.style.display = 'none';
+                        this.insertAdjacentHTML('afterend', '<div style="width: 120px; height: 150px; background: var(--card-bg); border: 2px solid var(--card-border); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; color: var(--text-secondary);">📱 Consumo</div>');
+                    } else if (this.src.includes('mockup_criterios.png')) {
+                        this.style.display = 'none';
+                        this.insertAdjacentHTML('afterend', '<div style="width: 120px; height: 150px; background: var(--card-bg); border: 2px solid var(--card-border); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; color: var(--text-secondary);">💻 Criterios</div>');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
